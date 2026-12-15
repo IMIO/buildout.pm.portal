@@ -1,8 +1,12 @@
 """
 Find and remove orphan rids in the portal_catalog.
 
-An orphan rid has a record in the catalog "data" or "paths", but no entry of
-"uids" points to it. The catalog cannot remove or update such a record by path.
+An orphan rid has a record in the catalog "data", "paths" or an index, but no
+entry of "uids" points to it. The catalog cannot remove or update such a record
+by path. A rid that is only in an index makes a matching search raise KeyError.
+
+The script also sets the length of the catalog to the number of records in
+"data" when they are different.
 
 Dry run by default. Nothing is written without --commit.
 
@@ -21,9 +25,16 @@ import transaction
 
 
 def find_orphans(cat):
-    """Return the sorted rids that are in data or paths but not in uids."""
+    """Return the sorted rids that are in data, paths or an index but not in uids."""
     known = set(cat.uids.values())
-    return sorted((set(cat.data.keys()) | set(cat.paths.keys())) - known)
+    rids = set(cat.data.keys()) | set(cat.paths.keys())
+    for name in cat.indexes.keys():
+        unindex = getattr(cat.getIndex(name), "_unindex", None)
+        if unindex is not None:
+            rids.update(unindex.keys())
+            # Release the loaded index buckets to keep the memory low.
+            cat._p_jar.cacheMinimize()
+    return sorted(rids - known)
 
 
 def find_lost_uids(uid_idx):
@@ -73,6 +84,7 @@ def main(app):
     dangling = [(path, rid) for path, rid in cat.uids.items() if rid not in cat.data or rid not in cat.paths]
 
     print(f"Catalog records: {len(cat.data)} data, {len(cat.paths)} paths, {len(cat.uids)} uids")
+    print(f"Catalog length: {len(cat)}")
     print(f"Orphan rids: {len(orphans)}")
     print(f"uids entries without data or paths: {len(dangling)}")
     for path, rid in dangling[:30]:
@@ -101,7 +113,7 @@ def main(app):
     if not args.commit:
         print("Dry run. Nothing changed. Use --commit to apply.")
         return
-    if not orphans and not lost:
+    if not orphans and not lost and len(cat) == len(cat.data):
         print("Nothing to do.")
         return
 
@@ -122,12 +134,16 @@ def main(app):
             if obj is not None and "/".join(obj.getPhysicalPath()) == path:
                 uid_idx.insertForwardIndexEntry(uid, rid)
         transaction.commit()
+        if len(cat) != len(cat.data):
+            cat._length.set(len(cat.data))
+            transaction.commit()
     except ConflictError:
         transaction.abort()
         sys.exit("ConflictError: the current batch is rolled back. Run the script again to continue.")
 
     print(f"Done: {len(orphans)} removed, {len(lost)} UID restored.")
     print(f"Check: {len(find_orphans(cat))} orphan rids left, {len(find_lost_uids(uid_idx))} lost UID left (expected 0).")
+    print(f"Check: catalog length {len(cat)}, data {len(cat.data)} (expected equal).")
 
 
 if "app" in dir():
