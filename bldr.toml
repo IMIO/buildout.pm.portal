@@ -52,6 +52,10 @@ allow_prerelease = false
 name = "imio.recipe.emailkit"
 allow_prerelease = true
 
+[[packages]]
+name = "imio.secretfield"
+allow_prerelease = true
+
 [git]
 auto_push = false
 commit_template = "Use {packages}"
