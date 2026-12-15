@@ -4,11 +4,8 @@
 
 ### buildout.pm.portal
 
-- DELIBE-360: Apply the Plone Security Hotfix 20261215. Use AccessControl
-  7.9, Products.CMFDiffTool 5.0.2, Products.CMFEditions 5.0.4,
-  plone.app.event 6.0.2, plone.app.portlets 7.0.3 and plone.protect 6.0.2,
-  and add Products.PloneHotfix20261215 1.0 for the Products.CMFPlone fixes.
-  These pins are temporary until we use Plone 6.2.4.
+- DELIBE-360: Upgrade to Plone 6.2.4 for the Plone Security Hotfix
+  20261215. Use the ``plone-base:6.2.4`` Docker base image.
   [aduchene]
 
 ## Release 2.7.5
