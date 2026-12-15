@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### buildout.pm.portal
+
+- DELIBE-360: Upgrade to Plone 6.2.4 for the Plone Security Hotfix
+  20261215. Use the ``plone-base:6.2.4`` Docker base image.
+  [aduchene]
+
 ## Release 2.7.5
 
 **Date:** 2026-11-20
