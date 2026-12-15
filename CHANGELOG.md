@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### buildout.pm.portal
+
+- DELIBE-350: ``scripts/clean_orphan_rids.py`` also removes the rids that are
+  only in an index (a matching search raised ``KeyError``), and sets the
+  catalog length to the number of records. It releases the ZODB cache after
+  each index to keep the memory low.
+  [aduchene]
+
 ## Release 2.7.5
 
 **Date:** 2026-11-20
