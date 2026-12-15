@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## Release 2.7.6
+
+**Date:** 2026-12-15
+
 
 ### buildout.pm.portal
 
