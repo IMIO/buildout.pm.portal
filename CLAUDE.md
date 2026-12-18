@@ -30,10 +30,9 @@ Makefile              # bootstrap, buildout, test, run, docker-image
 src/                  # mr.developer source checkouts (gitignored except content)
   plonemeeting.portal.core/   # Main application package
   plonetheme.deliberations/   # Plone theme
-  collective.documentgenerator/
   collective.timestamp/
   collective.autopublishing/
-  imio.ai.core/         # Local develop egg
+  imio.omnia.core/
   imio.helpers/
   imio.pyutils/
   imio.webspellchecker/
@@ -55,9 +54,9 @@ make run                # same thing
 bin/test                # run tests (defaults to plonemeeting.portal.core)
 make test               # same (runs buildout first if needed)
 
-# Code analysis
-bin/code-analysis       # run all static checks
-bin/code-analysis-flake8
+# Lint and format (run on src/plonemeeting.portal.core; need ruff and zpretty on PATH)
+make lint               # ruff check, report only
+make format             # ruff + zpretty; read the package's CLAUDE.md first
 
 # Coverage
 bin/coverage            # run tests with coverage
@@ -87,7 +86,7 @@ repo only owns harness files (`*.cfg`, `Makefile`, `docker/`, `CLAUDE.md`…).
 
 ## Code style
 
-- **flake8**: max-line-length 120, ignore E501/W503/E203 (see `.flake8`)
+- Each `src/<package>` holds its own lint and format config; `make lint` / `make format` here run those of `plonemeeting.portal.core` (ruff, line length 120)
 - Follow Plone coding standards
 - Python packages use `setup.cfg` / `setup.py` conventions
 
@@ -102,7 +101,7 @@ repo only owns harness files (`*.cfg`, `Makefile`, `docker/`, `CLAUDE.md`…).
 | `collective.autopublishing` | Automated content publishing workflows |
 | `imio.webspellchecker` | Spell-checking integration |
 | `imio.helpers` / `imio.pyutils` | Shared iMio utility libraries |
-| `imio.ai.core` | AI integration (local develop egg) |
+| `imio.omnia.core` / `imio.omnia.tinymce` / `imio.omnia.assistant` | Omnia AI features: shared settings, TinyMCE text actions, chat assistant |
 
 ## Release workflow
 
@@ -123,4 +122,3 @@ section that bldr adds.
 - Default admin credentials for dev: `admin:admin` (see `port.cfg`)
 - Dev instance runs on port **8080** (base.cfg), prod on **8081** (port.cfg), debug on **8089**
 - The `src/` directory is gitignored; packages are cloned by mr.developer on `bin/buildout`
-- `imio.ai.core` in `src/` is a local `develop =` egg, not an mr.developer checkout
