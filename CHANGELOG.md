@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### buildout.pm.portal
+
+- DELIBE-344: Use imio.omnia.core 2.0, imio.omnia.tinymce 2.0 and
+  imio.omnia.assistant 2.0.0. Anonymous pages no longer show the TinyMCE
+  Omnia config (proxy URL and CSRF token).
+  [aduchene]
+- DELIBE-344: Use zc.buildout 6.1.0 and remove the pin of zc.recipe.egg.
+  [aduchene]
+
 ## Release 2.7.6
 
 **Date:** 2026-12-15
