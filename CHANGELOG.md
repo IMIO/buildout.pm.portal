@@ -4,11 +4,17 @@
 
 ### buildout.pm.portal
 
-- Use the tool versions of Plone 6.2.4: zc.buildout 6.1.0 and setuptools 84.2.1
-  in ``requirements.txt``, ``versions.cfg`` and ``docker/Dockerfile``. Remove
-  the ``zc.recipe.egg`` pin: the Zope 6.4 versions give ``zc.recipe.egg`` 6.0.0
-  and ``zc.recipe.testrunner`` 5.0. Use ``imio.recipe.emailkit`` 1.0.0b7, which
-  loads next to a native ``imio`` namespace.
+- DELIBE-344: Use imio.omnia.core 2.0, imio.omnia.tinymce 2.0 and
+  imio.omnia.assistant 2.0.0. Anonymous pages no longer show the TinyMCE
+  Omnia config (proxy URL and CSRF token).
+  [aduchene]
+- Use zc.buildout 6.1.0, the version of Plone 6.2.4, in ``requirements.txt``,
+  ``versions.cfg`` and ``docker/Dockerfile``. Keep setuptools 81.0.0:
+  setuptools 84.2.1 has no ``pkg_resources``, and some add-ons import it when
+  the instance starts. Remove the ``zc.recipe.egg`` pin: the Zope 6.4 versions
+  give ``zc.recipe.egg`` 6.0.0 and ``zc.recipe.testrunner`` 5.0. Use
+  ``imio.recipe.emailkit`` 1.0.0b7, which loads next to a native ``imio``
+  namespace.
   [aduchene]
 - ``make bootstrap`` creates the virtualenv without a ``.gitignore``. Since
   Python 3.13, ``venv`` writes a ``.gitignore`` that ignores all files, and it
