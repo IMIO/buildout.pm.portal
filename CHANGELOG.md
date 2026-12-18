@@ -4,10 +4,11 @@
 
 ### buildout.pm.portal
 
-- Pin ``zc.recipe.testrunner`` to 4.2.post1. Plone 6.2.4 uses the Zope 6.4
-  versions, which pin ``zc.recipe.testrunner`` 5.0. This version requires
-  zc.buildout 6 and ``zc.recipe.egg>=6``, so a ``dev.cfg`` buildout stops at
-  the ``test`` part and the CI of the packages that extend ``dev.cfg`` fails.
+- Use the tool versions of Plone 6.2.4: zc.buildout 6.1.0 and setuptools 84.2.1
+  in ``requirements.txt``, ``versions.cfg`` and ``docker/Dockerfile``. Remove
+  the ``zc.recipe.egg`` pin: the Zope 6.4 versions give ``zc.recipe.egg`` 6.0.0
+  and ``zc.recipe.testrunner`` 5.0. Use ``imio.recipe.emailkit`` 1.0.0b7, which
+  loads next to a native ``imio`` namespace.
   [aduchene]
 - ``make bootstrap`` creates the virtualenv without a ``.gitignore``. Since
   Python 3.13, ``venv`` writes a ``.gitignore`` that ignores all files, and it

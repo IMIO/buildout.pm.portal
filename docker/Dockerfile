@@ -1,6 +1,6 @@
 FROM harbor.imio.be/common/plone-base:6.2.4 AS builder
 
-ENV ZC_BUILDOUT=5.2.0 \
+ENV ZC_BUILDOUT=6.1.0 \
     PLONE_MAJOR=6.2 \
     PLONE_VERSION=6.2.4
 
@@ -49,7 +49,7 @@ RUN /plone/bin/buildout -c docker.cfg -t 30 -N
 FROM harbor.imio.be/common/plone-base:6.2.4
 ARG build_number
 ARG version
-ENV ZC_BUILDOUT=5.2.0 \
+ENV ZC_BUILDOUT=6.1.0 \
   PLONE_VERSION=6.2.4 \
   HOSTNAME_HOST=local \
   PROJECT_ID=delib \
