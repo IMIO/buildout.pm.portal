@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### buildout.pm.portal
+
+- Pin ``zc.recipe.testrunner`` to 4.2.post1. Plone 6.2.4 uses the Zope 6.4
+  versions, which pin ``zc.recipe.testrunner`` 5.0. This version requires
+  zc.buildout 6 and ``zc.recipe.egg>=6``, so a ``dev.cfg`` buildout stops at
+  the ``test`` part and the CI of the packages that extend ``dev.cfg`` fails.
+  [aduchene]
+- ``make bootstrap`` creates the virtualenv without a ``.gitignore``. Since
+  Python 3.13, ``venv`` writes a ``.gitignore`` that ignores all files, and it
+  replaces the ``.gitignore`` of the repository.
+  [aduchene]
+
 ## Release 2.7.6
 
 **Date:** 2026-12-15
