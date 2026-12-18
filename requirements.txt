@@ -1,5 +1,5 @@
 pip==26.3
-setuptools==81.0.0
+setuptools==84.1.0
 wheel==0.48.0
 zc.buildout==6.1.0
 
