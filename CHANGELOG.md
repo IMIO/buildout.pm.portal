@@ -20,6 +20,9 @@
   Python 3.13, ``venv`` writes a ``.gitignore`` that ignores all files, and it
   replaces the ``.gitignore`` of the repository.
   [aduchene]
+- Use ``imio.secretfield==1.0.0a2``, the add-on that provides the secret
+  field of ``plonemeeting.portal.core``, and follow its releases with bldr.
+  [aduchene]
 
 ## Release 2.7.6
 
